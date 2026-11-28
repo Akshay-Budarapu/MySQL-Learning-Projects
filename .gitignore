@@ -1,0 +1,50 @@
+# =============================================================================
+# MySQL-Learning-Projects Public Release .gitignore
+# Blocks restricted commercial data, personal address dumps, local databases,
+# environment credentials, and generated build/Python artifacts.
+# =============================================================================
+
+# 1. Restricted Commercial & Personal Source Archive Files (Tiers 3 & 4)
+a01_the.zip
+Book2.xlsm
+*.xlsm
+order_master.csv
+Jan/
+Feb/
+March/
+learning-archive/original-sql-files/myntra_*.sql
+learning-archive/original-sql-files/a06_order_jan.sql
+learning-archive/original-sql-files/a06_rrm.sql
+learning-archive/original-sql-files/zero_cleandata.sql
+**/myntra_order_init.sql
+**/myntra_order_master.sql
+**/myntra_orf.sql
+**/myntra_orj.sql
+**/myntra_orm.sql
+**/a06_order_jan.sql
+**/a06_rrm.sql
+**/zero_cleandata.sql
+
+# 2. Environment & Secret Configuration
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# 3. Local Databases & Temporary Verification Artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.log
+*.bak
+
+# 4. Python & OS Generated Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db

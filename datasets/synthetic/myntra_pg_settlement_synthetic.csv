@@ -1,0 +1,4 @@
+report_month,flow_type,settlement_state,order_release_id,order_line_id,sku_code,invoice_number,currency,seller_product_amount,mrp,total_discount_amount,shipping_case,igst_amount,tcs_amount,tds_amount,commission_deduction,logistics_deduction,net_settled_amount,bank_utr_no,synthetic_flag
+January,Forward,Settled,9900000001,19000000001,SYNTOPS101001,SYN-INV-0001,INR,449.0,1399.0,950.0,Inter-State,21.38,2.14,0.43,15.0,60.0,371.43,UTR-SYN-2026-0001,SYNTHETIC_SAMPLE
+February,Forward,Unsettled,9900000002,19000000002,SYNJEAN101002,SYN-INV-0002,INR,799.0,1999.0,1200.0,Intra-State,38.05,3.81,0.76,25.0,85.0,0.0,,SYNTHETIC_SAMPLE
+March,Reverse,Settled,9900000003,19000000003,SYNDRES101003,SYN-INV-0003,INR,-549.0,1599.0,1050.0,Inter-State,-26.14,-2.61,-0.52,0.0,-90.0,-639.0,UTR-SYN-2026-0003,SYNTHETIC_SAMPLE

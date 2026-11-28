@@ -1,0 +1,4 @@
+dataset_name,source_file,row_count,privacy_tier,key_verified_metric
+Montgomery County Employee Salaries (Full),a01_es.sql,10291,Tier 2: Public Open Benchmark,"Avg Base Salary = $90,312.17 across 42 departments"
+Montgomery County Employee Salaries (ABS Subset),a03_employee_salaries.sql,122,Tier 2: Public Open Benchmark,"Avg Base Salary = $70,199.40 in Department ABS"
+Bank Customer Churn Benchmark,zero_customer_records.sql,9999,Tier 2: Public Open Benchmark,"Overall Churn = 20.38% (Germany 32.44%, Spain 16.68%, France 16.17%)"

@@ -1,0 +1,3 @@
+seller_id,warehouse_id,myntra_sku_code,seller_sku_code,style_id,sku_id,brand,order_created_date,order_delivered_date,return_created_date,refunded_date,order_rto_date,is_refunded,order_id,order_line_id,seller_order_id,status,quantity,return_id,return_mode,return_reason,return_status,synthetic_flag
+90001,50001,SYNDRES101003,SYN-DR-M,310003,101003,SYN_BRAND_B,2026-03-04,2026-03-08,2026-03-10,2026-03-11,,1,9900000003,19000000003,syn-uuid-0003,Return,1,SYNRET001,OPEN_BOX_PICKUP,I did not like the fit,DLS,SYNTHETIC_SAMPLE
+90001,50001,SYNTOPS101004,SYN-TP-S,310001,101004,SYN_BRAND_A,2026-03-12,,1970-01-01,,2026-03-18,,9900000004,19000000004,syn-uuid-0004,RTO,1,,,,,SYNTHETIC_SAMPLE
