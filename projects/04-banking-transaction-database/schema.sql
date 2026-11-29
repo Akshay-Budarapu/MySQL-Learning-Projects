@@ -100,7 +100,6 @@ CREATE TABLE account_transfers (
     transfer_date DATE NOT NULL,
     PRIMARY KEY (transfer_id),
     CONSTRAINT chk_transfer_amount_pos CHECK (amount > 0.00),
-    CONSTRAINT chk_transfer_distinct_accts CHECK (from_account_id <> to_account_id),
     CONSTRAINT chk_transfer_status CHECK (transfer_status IN ('Success', 'Failed')),
     CONSTRAINT fk_transfer_customer
     FOREIGN KEY (initiating_customer_id) REFERENCES customer (customer_id)
@@ -112,6 +111,34 @@ CREATE TABLE account_transfers (
     FOREIGN KEY (to_account_id) REFERENCES accounts (account_id)
     ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
+-- Enforce distinct source and destination accounts using triggers.
+-- This avoids the MySQL 8.0.44 CHECK constraint / foreign key conflict.
+
+-- noqa: disable=PRS,LXR
+DELIMITER $$
+
+CREATE TRIGGER trg_account_transfers_distinct_accounts_bi
+BEFORE INSERT ON account_transfers
+FOR EACH ROW
+BEGIN
+    IF NEW.from_account_id = NEW.to_account_id THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Source and destination accounts must be different';
+    END IF;
+END$$
+
+CREATE TRIGGER trg_account_transfers_distinct_accounts_bu
+BEFORE UPDATE ON account_transfers
+FOR EACH ROW
+BEGIN
+    IF NEW.from_account_id = NEW.to_account_id THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Source and destination accounts must be different';
+    END IF;
+END$$
+
+DELIMITER ;
+-- noqa: enable=PRS,LXR
 
 -- 7. Double-Entry Transfer Ledger Entries Table (records paired Debit & Credit legs per transfer)
 CREATE TABLE transfer_ledger_entries (

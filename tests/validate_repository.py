@@ -365,6 +365,7 @@ def register_sqlite_shims(conn: sqlite3.Connection) -> None:
     )
 
 
+
 def install_project_triggers_in_sqlite(conn: sqlite3.Connection, proj: str) -> None:
     """Supplementary SQLite trigger translation for offline relational verification."""
     if proj == "01-employee-salary-analysis":
@@ -388,6 +389,28 @@ def install_project_triggers_in_sqlite(conn: sqlite3.Connection, proj: str) -> N
                 UPDATE orders SET status = NEW.delivery_status WHERE order_id = NEW.order_id;
             END;
         """)
+    elif proj == "04-banking-transaction-database":
+        conn.execute("""
+            CREATE TRIGGER trg_sqlite_accounts_nonnegative_balance
+            BEFORE UPDATE OF balance ON accounts
+            FOR EACH ROW
+            WHEN NEW.balance < 0
+            BEGIN
+                SELECT RAISE(ABORT, 'Account balance cannot be negative');
+            END;
+        """)
+        conn.execute("""
+            CREATE TRIGGER trg_sqlite_transactions_merchant_fk
+            BEFORE INSERT ON transactions
+            FOR EACH ROW
+            WHEN NOT EXISTS (
+                SELECT 1 FROM merchants WHERE merchant_id = NEW.merchant_id
+            )
+            BEGIN
+                SELECT RAISE(ABORT, 'Merchant does not exist');
+            END;
+        """)
+
 
 
 def execute_stored_procedure_in_sqlite(conn: sqlite3.Connection, call_stmt: str, session_vars: dict) -> None:
