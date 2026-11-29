@@ -12,8 +12,8 @@ SELECT
     COUNT(DISTINCT o.order_id) AS total_orders,
     SUM(oi.quantity) AS total_units,
     SUM(oi.price * oi.quantity) AS gross_revenue
-FROM orders o
-LEFT JOIN order_items oi ON o.order_id = oi.order_id
+FROM orders AS o
+LEFT JOIN order_items AS oi ON o.order_id = oi.order_id
 GROUP BY o.platform, o.status;
 
 -- 2. Catalog vs Historical Order Snapshot Price Variance View
@@ -28,8 +28,8 @@ SELECT
     COALESCE(SUM(oi.price * oi.quantity), 0.00) AS historical_snapshot_revenue,
     COALESCE(SUM(p.unit_price * oi.quantity), 0.00) AS repriced_at_current_catalog,
     COALESCE(SUM((p.unit_price - oi.price) * oi.quantity), 0.00) AS price_drift_variance
-FROM products p
-LEFT JOIN order_items oi ON p.product_id = oi.product_id
+FROM products AS p
+LEFT JOIN order_items AS oi ON p.product_id = oi.product_id
 GROUP BY p.product_id, p.product_name, p.unit_price;
 
 -- 3. Cross-Table Order vs Delivery Status Desynchronization View (on a06 staging tables)
@@ -48,7 +48,8 @@ SELECT
         WHEN o.status = 'Delivered' AND d.delivery_status <> 'Delivered' THEN 'PREMATURE_ORDER_COMPLETION'
         ELSE 'STATUS_MISMATCH'
     END AS conflict_severity
-FROM a06_orders_staging o
-LEFT JOIN a06_deliveries_staging d ON o.order_id = d.order_id
-WHERE d.delivery_id IS NULL
-   OR COALESCE(o.status, 'NULL') <> COALESCE(d.delivery_status, 'NULL');
+FROM a06_orders_staging AS o
+LEFT JOIN a06_deliveries_staging AS d ON o.order_id = d.order_id
+WHERE
+    d.delivery_id IS NULL
+    OR COALESCE(o.status, 'NULL') <> COALESCE(d.delivery_status, 'NULL');

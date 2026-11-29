@@ -11,8 +11,8 @@ WITH cte_monthly AS (
         MONTH(created_on) AS month_num,
         order_month,
         COUNT(*) AS total_order_lines,
-        SUM(CASE WHEN order_status = 'C'   THEN 1 ELSE 0 END) AS completed_lines,
-        SUM(CASE WHEN order_status = 'F'   THEN 1 ELSE 0 END) AS failed_lines,
+        SUM(CASE WHEN order_status = 'C' THEN 1 ELSE 0 END) AS completed_lines,
+        SUM(CASE WHEN order_status = 'F' THEN 1 ELSE 0 END) AS failed_lines,
         SUM(CASE WHEN order_status = 'RTO' THEN 1 ELSE 0 END) AS rto_lines,
         ROUND(SUM(total_mrp), 2) AS total_mrp,
         ROUND(SUM(final_amount), 2) AS gross_customer_paid,
@@ -20,6 +20,7 @@ WITH cte_monthly AS (
     FROM order_master
     GROUP BY MONTH(created_on), order_month
 )
+
 SELECT
     order_month,
     total_order_lines,
@@ -56,7 +57,7 @@ SELECT
     article_type,
     COUNT(*) AS total_orders,
     SUM(CASE WHEN return_or_rto_flag = 'Return' THEN 1 ELSE 0 END) AS customer_returns,
-    SUM(CASE WHEN return_or_rto_flag = 'RTO'    THEN 1 ELSE 0 END) AS courier_rtos,
+    SUM(CASE WHEN return_or_rto_flag = 'RTO' THEN 1 ELSE 0 END) AS courier_rtos,
     ROUND(
         SUM(CASE WHEN return_or_rto_flag IN ('Return', 'RTO') THEN 1 ELSE 0 END) * 100.0
         / NULLIF(COUNT(*), 0),

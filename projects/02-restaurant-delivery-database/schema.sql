@@ -5,7 +5,7 @@
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS proj02_restaurant_delivery
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE proj02_restaurant_delivery;
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -27,9 +27,9 @@ CREATE TABLE customers (
     referral_id INT DEFAULT NULL,
     PRIMARY KEY (customer_id),
     CONSTRAINT fk_customers_referral
-        FOREIGN KEY (referral_id) REFERENCES customers (customer_id)
-        ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (referral_id) REFERENCES customers (customer_id)
+    ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 2. Restaurants Table
 CREATE TABLE restaurants (
@@ -41,7 +41,7 @@ CREATE TABLE restaurants (
     opening_date DATE DEFAULT NULL,
     PRIMARY KEY (restaurant_id),
     CONSTRAINT chk_restaurants_rating CHECK (rating IS NULL OR (rating >= 0.0 AND rating <= 5.0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 3. Menu Items Table
 CREATE TABLE menu_items (
@@ -54,9 +54,9 @@ CREATE TABLE menu_items (
     PRIMARY KEY (item_id),
     CONSTRAINT chk_menu_items_price CHECK (price > 0),
     CONSTRAINT fk_menu_items_restaurant
-        FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id)
-        ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 4. Delivery Partners Table
 CREATE TABLE delivery_partners (
@@ -68,7 +68,7 @@ CREATE TABLE delivery_partners (
     vehicle_type VARCHAR(20) NOT NULL,
     PRIMARY KEY (partner_id),
     CONSTRAINT chk_partners_rating CHECK (rating IS NULL OR (rating >= 0.0 AND rating <= 5.0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 5. Orders Table
 CREATE TABLE orders (
@@ -81,15 +81,15 @@ CREATE TABLE orders (
     PRIMARY KEY (order_id),
     CONSTRAINT chk_orders_total_nonneg CHECK (total_amount IS NULL OR total_amount >= 0),
     CONSTRAINT fk_orders_customer
-        FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_orders_restaurant
-        FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants (restaurant_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_orders_delivery_partner
-        FOREIGN KEY (delivery_partner_id) REFERENCES delivery_partners (partner_id)
-        ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (delivery_partner_id) REFERENCES delivery_partners (partner_id)
+    ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 6. Order Items Junction Table
 CREATE TABLE order_items (
@@ -103,9 +103,9 @@ CREATE TABLE order_items (
     CONSTRAINT chk_order_items_qty CHECK (quantity > 0),
     CONSTRAINT chk_order_items_price CHECK (price >= 0),
     CONSTRAINT fk_order_items_order
-        FOREIGN KEY (order_id) REFERENCES orders (order_id)
-        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (order_id) REFERENCES orders (order_id)
+    ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_order_items_menu_item
-        FOREIGN KEY (item_id) REFERENCES menu_items (item_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (item_id) REFERENCES menu_items (item_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

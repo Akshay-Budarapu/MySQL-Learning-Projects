@@ -6,6 +6,7 @@ USE proj05_sales_analytics;
 
 DROP PROCEDURE IF EXISTS sp_evaluate_sales_rep_promotions;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- Evaluates and updates performance_status in employee_sales based on sales & tenure thresholds
@@ -23,3 +24,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

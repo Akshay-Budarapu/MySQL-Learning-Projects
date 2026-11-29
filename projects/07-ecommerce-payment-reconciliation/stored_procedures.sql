@@ -6,6 +6,7 @@ USE proj07_ecommerce_reconciliation;
 
 DROP PROCEDURE IF EXISTS sp_flag_overdue_unsettled_orders;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- Identifies delivered orders that remain unsettled past a configurable SLA threshold
@@ -27,3 +28,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

@@ -252,7 +252,7 @@ def check_sql_static_analysis() -> tuple[int, list[str]]:
             errors.append(f"{proj}/schema.sql missing explicit USE proj0X_... statement")
         if "PRIMARY KEY" not in schema_txt:
             errors.append(f"{proj}/schema.sql missing PRIMARY KEY definition")
-        if "ENGINE=InnoDB" not in schema_txt or "utf8mb4_0900_ai_ci" not in schema_txt:
+        if not re.search(r"\bENGINE\s*=\s*InnoDB\b", schema_txt, re.IGNORECASE) or "utf8mb4_0900_ai_ci" not in schema_txt:
             errors.append(f"{proj}/schema.sql missing ENGINE=InnoDB or utf8mb4_0900_ai_ci collation")
         if "CHECK (" not in schema_txt:
             errors.append(f"{proj}/schema.sql missing CHECK constraint definitions")
@@ -670,7 +670,7 @@ def mysql_to_sqlite_statements(sql_text: str) -> list[str]:
                 out_stmts.append(f"DROP VIEW IF EXISTS {vname}")
                 st = f"CREATE VIEW {vname} AS {vbody}"
         if up.startswith("CREATE TABLE"):
-            st = re.sub(r"\)\s*ENGINE=InnoDB.*$", ")", st, flags=re.DOTALL | re.IGNORECASE)
+            st = re.sub(r"\)\s*ENGINE\s*=\s*InnoDB.*$", ")", st, flags=re.DOTALL | re.IGNORECASE)
             m_ai = re.search(r"(\w+)\s+INT\s+NOT\s+NULL\s+AUTO_INCREMENT", st, flags=re.IGNORECASE)
             if m_ai:
                 ai_col = m_ai.group(1)

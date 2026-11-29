@@ -7,6 +7,7 @@ USE proj03_ecommerce_orders;
 DROP TRIGGER IF EXISTS trg_deliveries_sync_order_status;
 DROP PROCEDURE IF EXISTS sp_update_catalog_product_price;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- 1. Trigger that automatically keeps orders.status synchronized when deliveries.delivery_status updates
@@ -46,3 +47,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

@@ -1,6 +1,7 @@
 -- Topic: Database Views (CREATE OR REPLACE VIEW)
 -- Difficulty: Advanced
--- Purpose: Create a reusable executive KPI view by brand and article_type replicating Book2.xlsm 'Book1' Product Analysis.
+-- Purpose: Create a reusable executive KPI view by brand and article_type.
+-- This replicates the 'Book1' Product Analysis sheet from Book2.xlsm.
 -- Original Archive Reference: myntra_order_master.sql (4,807 rows)
 -- Provenance: Newly developed supplementary view verified against myntra_order_master.
 

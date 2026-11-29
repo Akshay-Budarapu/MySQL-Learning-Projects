@@ -26,8 +26,8 @@ SELECT
     SUM(COALESCE(v.header_total_amount, 0.00)) AS recorded_header_revenue,
     SUM(v.effective_order_revenue) AS reconciled_effective_revenue,
     ROUND(AVG(r.rating), 2) AS avg_restaurant_rating
-FROM restaurants r
-LEFT JOIN vw_reconciled_orders v ON r.restaurant_id = v.restaurant_id
+FROM restaurants AS r
+LEFT JOIN vw_reconciled_orders AS v ON r.restaurant_id = v.restaurant_id
 GROUP BY r.city, r.cuisine
 ORDER BY reconciled_effective_revenue DESC, r.city ASC;
 
@@ -39,9 +39,9 @@ SELECT
     COUNT(DISTINCT referred.customer_id) AS customers_referred,
     GROUP_CONCAT(DISTINCT referred.name ORDER BY referred.customer_id SEPARATOR ', ') AS referred_cohort,
     SUM(COALESCE(v.effective_order_revenue, 0.00)) AS referred_cohort_revenue
-FROM customers referrer
-INNER JOIN customers referred ON referred.referral_id = referrer.customer_id
-LEFT JOIN vw_reconciled_orders v ON referred.customer_id = v.customer_id
+FROM customers AS referrer
+INNER JOIN customers AS referred ON referrer.customer_id = referred.referral_id
+LEFT JOIN vw_reconciled_orders AS v ON referred.customer_id = v.customer_id
 GROUP BY referrer.customer_id, referrer.name, referrer.city
 ORDER BY referred_cohort_revenue DESC;
 
@@ -51,7 +51,7 @@ SELECT
     COUNT(o.order_id) AS order_count,
     ROUND(COUNT(o.order_id) * 100.0 / (SELECT COUNT(*) FROM orders), 2) AS order_share_pct,
     ROUND(AVG(dp.rating), 2) AS avg_partner_rating
-FROM orders o
-LEFT JOIN delivery_partners dp ON o.delivery_partner_id = dp.partner_id
+FROM orders AS o
+LEFT JOIN delivery_partners AS dp ON o.delivery_partner_id = dp.partner_id
 GROUP BY COALESCE(dp.vehicle_type, 'UNASSIGNED_ORDER')
 ORDER BY order_count DESC;

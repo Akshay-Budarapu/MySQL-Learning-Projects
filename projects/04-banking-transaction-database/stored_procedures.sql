@@ -15,6 +15,7 @@ USE proj04_banking_ledger;
 DROP PROCEDURE IF EXISTS sp_execute_verified_merchant_debit;
 DROP PROCEDURE IF EXISTS sp_transfer_between_accounts;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- =============================================================================
@@ -416,3 +417,4 @@ transfer_main: BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

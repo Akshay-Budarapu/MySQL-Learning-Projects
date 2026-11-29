@@ -6,7 +6,7 @@
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS proj04_banking_ledger
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE proj04_banking_ledger;
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -28,7 +28,7 @@ CREATE TABLE customer (
     kyc_status VARCHAR(20) NOT NULL,
     PRIMARY KEY (customer_id),
     CONSTRAINT chk_customer_kyc CHECK (kyc_status IN ('Verified', 'Pending', 'Rejected'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 2. Bank Accounts Table (from a04_accounts.sql)
 CREATE TABLE accounts (
@@ -40,15 +40,15 @@ CREATE TABLE accounts (
     CONSTRAINT chk_accounts_type CHECK (account_type IN ('Savings', 'Current')),
     CONSTRAINT chk_accounts_balance_nonneg CHECK (balance >= 0.00),
     CONSTRAINT fk_accounts_customer
-        FOREIGN KEY (customer_id) REFERENCES customer (customer_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (customer_id) REFERENCES customer (customer_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 3. Raw Staging Tables (preserving the exact a04_merchants & a04_transactions orphan defect)
 CREATE TABLE merchants_raw_staging (
     merchant_id INT NOT NULL PRIMARY KEY,
     merchant_name VARCHAR(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 CREATE TABLE transactions_raw_staging (
     transaction_id INT NOT NULL PRIMARY KEY,
@@ -58,7 +58,7 @@ CREATE TABLE transactions_raw_staging (
     transaction_type VARCHAR(10) NOT NULL,
     payment_status VARCHAR(20) NOT NULL,
     transaction_date DATE NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 4. Reconciled Production Merchants Table (includes merchant_id = 204 so FK integrity holds)
 CREATE TABLE merchants (
@@ -66,7 +66,7 @@ CREATE TABLE merchants (
     merchant_name VARCHAR(100) NOT NULL,
     is_reconciled_placeholder TINYINT(1) NOT NULL DEFAULT 0,
     PRIMARY KEY (merchant_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 5. Reconciled Production Merchant Transactions Table (with strict FOREIGN KEY & CHECK constraints)
 CREATE TABLE transactions (
@@ -82,12 +82,12 @@ CREATE TABLE transactions (
     CONSTRAINT chk_transactions_type CHECK (transaction_type IN ('Debit', 'Credit')),
     CONSTRAINT chk_transactions_status CHECK (payment_status IN ('Success', 'Failed', 'Pending')),
     CONSTRAINT fk_transactions_account
-        FOREIGN KEY (account_id) REFERENCES accounts (account_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (account_id) REFERENCES accounts (account_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_transactions_merchant
-        FOREIGN KEY (merchant_id) REFERENCES merchants (merchant_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (merchant_id) REFERENCES merchants (merchant_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 6. Account-to-Account Transfer Header Table (enforces distinct endpoints & positive amount)
 CREATE TABLE account_transfers (
@@ -103,15 +103,15 @@ CREATE TABLE account_transfers (
     CONSTRAINT chk_transfer_distinct_accts CHECK (from_account_id <> to_account_id),
     CONSTRAINT chk_transfer_status CHECK (transfer_status IN ('Success', 'Failed')),
     CONSTRAINT fk_transfer_customer
-        FOREIGN KEY (initiating_customer_id) REFERENCES customer (customer_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (initiating_customer_id) REFERENCES customer (customer_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_transfer_from_acct
-        FOREIGN KEY (from_account_id) REFERENCES accounts (account_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (from_account_id) REFERENCES accounts (account_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_transfer_to_acct
-        FOREIGN KEY (to_account_id) REFERENCES accounts (account_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (to_account_id) REFERENCES accounts (account_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 7. Double-Entry Transfer Ledger Entries Table (records paired Debit & Credit legs per transfer)
 CREATE TABLE transfer_ledger_entries (
@@ -129,12 +129,12 @@ CREATE TABLE transfer_ledger_entries (
     CONSTRAINT chk_tle_amount_pos CHECK (amount > 0.00),
     CONSTRAINT chk_tle_balance_nonneg CHECK (balance_after >= 0.00),
     CONSTRAINT fk_tle_transfer
-        FOREIGN KEY (transfer_id) REFERENCES account_transfers (transfer_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (transfer_id) REFERENCES account_transfers (transfer_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_tle_account
-        FOREIGN KEY (account_id) REFERENCES accounts (account_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE,
+    FOREIGN KEY (account_id) REFERENCES accounts (account_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_tle_counterparty
-        FOREIGN KEY (counterparty_account_id) REFERENCES accounts (account_id)
-        ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (counterparty_account_id) REFERENCES accounts (account_id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

@@ -6,6 +6,7 @@ USE proj06_data_cleaning_churn;
 
 DROP PROCEDURE IF EXISTS sp_rebuild_cleaned_tables;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- Idempotent non-destructive data cleaning procedure that rebuilds all cleaned tables from raw staging
@@ -81,3 +82,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

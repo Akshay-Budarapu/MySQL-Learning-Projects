@@ -11,7 +11,7 @@ UPDATE a04_accounts
 SET balance = balance - 1500.00
 WHERE account_id = 101 AND balance >= 1500.00;
 
-SAVEPOINT sp_after_account_debit;
+SAVEPOINT sp_after_account_debit; -- noqa: PRS
 
 -- 2. Record the successful transaction in a04_transactions
 INSERT INTO a04_transactions (

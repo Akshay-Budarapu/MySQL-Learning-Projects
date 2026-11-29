@@ -5,7 +5,7 @@
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS proj05_sales_analytics
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE proj05_sales_analytics;
 
 DROP TABLE IF EXISTS employee_sales;
@@ -22,7 +22,7 @@ CREATE TABLE products (
     PRIMARY KEY (product_id),
     CONSTRAINT chk_products_cost_pos CHECK (cost > 0),
     CONSTRAINT chk_products_stock_nonneg CHECK (in_stock >= 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 2. Regional Sales Data Table (from zero_sales_data.sql)
 CREATE TABLE sales_data (
@@ -44,7 +44,7 @@ CREATE TABLE sales_data (
     CONSTRAINT chk_sd_price_pos CHECK (Unit_Price >= Unit_Cost AND Unit_Cost > 0),
     CONSTRAINT chk_sd_amount_pos CHECK (Sales_Amount > 0),
     CONSTRAINT chk_sd_discount_nonneg CHECK (Discount >= 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 3. Store Sales Table (from a01_store_sales.sql - upgraded with PRIMARY KEY & DECIMAL)
 CREATE TABLE store_sales (
@@ -60,7 +60,7 @@ CREATE TABLE store_sales (
     PRIMARY KEY (order_id),
     CONSTRAINT chk_ss_amount_pos CHECK (order_amount > 0),
     CONSTRAINT chk_ss_qty_pos CHECK (quantity > 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 4. Employee Sales Incentive Table (from a01_employee_sales.sql)
 CREATE TABLE employee_sales (
@@ -75,4 +75,4 @@ CREATE TABLE employee_sales (
     performance_status VARCHAR(20) DEFAULT NULL,
     PRIMARY KEY (emp_id),
     CONSTRAINT chk_es_sales_pos CHECK (sales_amount >= 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

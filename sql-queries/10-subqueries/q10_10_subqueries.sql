@@ -11,13 +11,14 @@ SELECT
     e.salary,
     (
         SELECT ROUND(AVG(e2.salary), 2)
-        FROM a06_employees e2
+        FROM a06_employees AS e2
         WHERE e2.dept_id = e.dept_id
     ) AS dept_avg_salary
-FROM a06_employees e
-WHERE e.salary > (
-    SELECT AVG(e2.salary)
-    FROM a06_employees e2
-    WHERE e2.dept_id = e.dept_id
-)
-ORDER BY e.dept_id, e.salary DESC;
+FROM a06_employees AS e
+WHERE
+    e.salary > (
+        SELECT AVG(e2.salary)
+        FROM a06_employees AS e2
+        WHERE e2.dept_id = e.dept_id
+    )
+ORDER BY e.dept_id ASC, e.salary DESC;

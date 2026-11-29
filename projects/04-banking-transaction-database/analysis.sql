@@ -5,7 +5,7 @@
 USE proj04_banking_ledger;
 
 -- Section 1: Complete Customer, KYC, Account Balance & Transaction Ledger
-SELECT * FROM vw_customer_account_kyc_ledger ORDER BY customer_id;
+SELECT * FROM vw_customer_account_kyc_ledger ORDER BY customer_id;  -- noqa: AM04
 
 -- Section 2: Referential Integrity Audit on Raw Staging Tables (Detecting Orphan merchant_id = 204)
 SELECT
@@ -16,8 +16,8 @@ SELECT
     mr.merchant_name,
     tr.amount,
     tr.payment_status
-FROM transactions_raw_staging tr
-LEFT JOIN merchants_raw_staging mr ON tr.merchant_id = mr.merchant_id
+FROM transactions_raw_staging AS tr
+LEFT JOIN merchants_raw_staging AS mr ON tr.merchant_id = mr.merchant_id
 WHERE mr.merchant_id IS NULL
 ORDER BY tr.transaction_id;
 
@@ -52,10 +52,10 @@ SELECT
     m.merchant_name,
     COUNT(t.transaction_id) AS total_txns,
     SUM(CASE WHEN t.payment_status = 'Success' THEN 1 ELSE 0 END) AS success_cnt,
-    SUM(CASE WHEN t.payment_status = 'Failed'  THEN 1 ELSE 0 END) AS failed_cnt,
+    SUM(CASE WHEN t.payment_status = 'Failed' THEN 1 ELSE 0 END) AS failed_cnt,
     SUM(CASE WHEN t.payment_status = 'Success' THEN t.amount ELSE 0.00 END) AS settled_amount,
-    SUM(CASE WHEN t.payment_status = 'Failed'  THEN t.amount ELSE 0.00 END) AS failed_amount
-FROM merchants m
-LEFT JOIN transactions t ON m.merchant_id = t.merchant_id
+    SUM(CASE WHEN t.payment_status = 'Failed' THEN t.amount ELSE 0.00 END) AS failed_amount
+FROM merchants AS m
+LEFT JOIN transactions AS t ON m.merchant_id = t.merchant_id
 GROUP BY m.merchant_id, m.merchant_name
 ORDER BY settled_amount DESC, m.merchant_id ASC;

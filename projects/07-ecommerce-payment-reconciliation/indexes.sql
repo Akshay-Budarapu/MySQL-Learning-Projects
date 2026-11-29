@@ -14,4 +14,6 @@ CREATE INDEX idx_om_month_status_amt ON order_master (order_month, order_status,
 CREATE INDEX idx_om_brand_article_amt ON order_master (brand, article_type, final_amount, seller_price, gt_charges);
 
 -- 4. Composite index on pg_settlement_ledger(order_line_id, flow_type, settlement_state)
-CREATE INDEX idx_pg_line_flow_state ON pg_settlement_ledger (order_line_id, flow_type, settlement_state, net_settled_amount);
+CREATE INDEX idx_pg_line_flow_state ON pg_settlement_ledger (
+    order_line_id, flow_type, settlement_state, net_settled_amount
+);

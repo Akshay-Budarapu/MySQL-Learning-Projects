@@ -4,7 +4,7 @@
 -- Original Archive Reference: a01_products.sql (Database: a01, Table: products)
 -- Provenance: Newly developed query exercise on original table structure.
 
-SHOW DATABASES;
+SHOW DATABASES;  -- noqa: PRS
 USE a01;
 SHOW TABLES;
 DESCRIBE products;

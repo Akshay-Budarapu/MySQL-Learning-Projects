@@ -5,7 +5,7 @@
 USE proj02_restaurant_delivery;
 
 -- 1. Reconciled Order Ledger View (comparing header total_amount vs line-item net sum)
-CREATE OR REPLACE VIEW vw_reconciled_orders AS
+CREATE OR REPLACE VIEW vw_reconciled_orders AS  -- noqa: PRS
 WITH cte_line_totals AS (
     SELECT
         order_id,

@@ -15,6 +15,7 @@ SELECT
     COUNT(*) AS order_count,
     ROUND(SUM(final_amount), 2) AS revenue
 FROM myntra_order_master
-WHERE created_on >= '2026-03-01 00:00:00'
-  AND created_on <  '2026-04-01 00:00:00'
+WHERE
+    created_on >= '2026-03-01 00:00:00'
+    AND created_on < '2026-04-01 00:00:00'
 GROUP BY order_status;

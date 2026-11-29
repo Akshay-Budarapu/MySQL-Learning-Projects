@@ -17,6 +17,7 @@ WITH cte_march_orders AS (
     FROM myntra_order_master
     WHERE order_month = 'March'
 ),
+
 cte_march_returns AS (
     SELECT
         order_line_id,
@@ -26,6 +27,7 @@ cte_march_returns AS (
         is_refunded
     FROM a06_rrm
 )
+
 SELECT
     o.brand,
     o.article_type,
@@ -33,9 +35,9 @@ SELECT
     ROUND(SUM(o.final_amount), 2) AS gross_march_sales,
     COUNT(r.order_line_id) AS matched_return_or_rto_lines,
     SUM(CASE WHEN r.return_type = 'Return' THEN 1 ELSE 0 END) AS customer_returns,
-    SUM(CASE WHEN r.return_type = 'RTO'    THEN 1 ELSE 0 END) AS courier_rto_count,
+    SUM(CASE WHEN r.return_type = 'RTO' THEN 1 ELSE 0 END) AS courier_rto_count,
     ROUND(COUNT(r.order_line_id) * 100.0 / NULLIF(COUNT(o.order_line_id), 0), 2) AS combined_return_rto_rate_pct
-FROM cte_march_orders o
-LEFT JOIN cte_march_returns r ON o.order_line_id = r.order_line_id
+FROM cte_march_orders AS o
+LEFT JOIN cte_march_returns AS r ON o.order_line_id = r.order_line_id
 GROUP BY o.brand, o.article_type
 ORDER BY march_order_lines DESC;

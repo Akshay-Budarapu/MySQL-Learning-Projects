@@ -14,8 +14,8 @@ SELECT
     ROUND(AVG(e.salary), 2) AS avg_salary,
     ROUND(MAX(e.salary), 2) AS max_salary,
     ROUND(SUM(e.salary), 2) AS total_department_payroll
-FROM employees e
-LEFT JOIN departments d ON e.dept_id = d.dept_id
+FROM employees AS e
+LEFT JOIN departments AS d ON e.dept_id = d.dept_id
 GROUP BY e.dept_id, d.dept_name;
 
 -- 2. Employee Salary Ranking & Peer Comparison View
@@ -28,9 +28,9 @@ SELECT
     e.salary,
     e.hire_date,
     ROW_NUMBER() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC, e.emp_id ASC) AS dept_row_number,
-    RANK()       OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS dept_rank,
+    RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS dept_rank,
     DENSE_RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS dept_dense_rank,
     ROUND(AVG(e.salary) OVER (PARTITION BY e.dept_id), 2) AS dept_avg_salary,
     ROUND(e.salary - AVG(e.salary) OVER (PARTITION BY e.dept_id), 2) AS variance_from_dept_avg
-FROM employees e
-LEFT JOIN departments d ON e.dept_id = d.dept_id;
+FROM employees AS e
+LEFT JOIN departments AS d ON e.dept_id = d.dept_id;

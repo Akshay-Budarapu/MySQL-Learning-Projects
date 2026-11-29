@@ -5,7 +5,7 @@
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS proj07_ecommerce_reconciliation
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE proj07_ecommerce_reconciliation;
 
 SET FOREIGN_KEY_CHECKS = 0;
@@ -55,7 +55,7 @@ CREATE TABLE order_master (
     CONSTRAINT chk_om_final_amount CHECK (final_amount >= 0.00),
     CONSTRAINT chk_om_mrp CHECK (total_mrp >= final_amount),
     CONSTRAINT chk_om_status CHECK (order_status IN ('C', 'F', 'RTO'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 2. Returns & RTO Report Table (Normalized version of a06.rrm / MDirect_Returns_Report)
 CREATE TABLE returns_report (
@@ -75,9 +75,9 @@ CREATE TABLE returns_report (
     UNIQUE KEY uq_returns_order_line (order_line_id),
     CONSTRAINT chk_rr_status CHECK (status IN ('Return', 'RTO')),
     CONSTRAINT fk_rr_order_line
-        FOREIGN KEY (order_line_id) REFERENCES order_master (order_line_id)
-        ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (order_line_id) REFERENCES order_master (order_line_id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 3. Payment Gateway (PG) Forward & Reverse Settlement Ledger
 CREATE TABLE pg_settlement_ledger (
@@ -101,9 +101,9 @@ CREATE TABLE pg_settlement_ledger (
     CONSTRAINT chk_pg_flow CHECK (flow_type IN ('Forward', 'Reverse')),
     CONSTRAINT chk_pg_state CHECK (settlement_state IN ('Settled', 'Unsettled')),
     CONSTRAINT fk_pg_order_line
-        FOREIGN KEY (order_line_id) REFERENCES order_master (order_line_id)
-        ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+    FOREIGN KEY (order_line_id) REFERENCES order_master (order_line_id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 4. Non-Order Settlement Ledger (Commercial Debit/Credit Notes PDN/PCN)
 CREATE TABLE non_order_settlements (
@@ -118,4 +118,4 @@ CREATE TABLE non_order_settlements (
     settlement_description VARCHAR(100) DEFAULT NULL,
     PRIMARY KEY (nos_id),
     CONSTRAINT chk_nos_type CHECK (settlement_type IN ('credit', 'debit'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

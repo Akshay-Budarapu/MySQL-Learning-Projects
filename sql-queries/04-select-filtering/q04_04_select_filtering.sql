@@ -13,6 +13,7 @@ SELECT
     salary,
     experience
 FROM a03_employees
-WHERE department IN ('IT', 'HR', 'Finance')
-  AND salary BETWEEN 30000 AND 90000
+WHERE
+    department IN ('IT', 'HR', 'Finance')
+    AND salary BETWEEN 30000 AND 90000
 ORDER BY salary DESC, id ASC;

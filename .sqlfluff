@@ -2,7 +2,10 @@
 dialect = mysql
 templater = raw
 max_line_length = 120
-exclude_rules = L031,L034
+large_file_skip_byte_limit = 0
+# Preserve source-dataset identifier casing; CP03 misclassifies MySQL CALL routine names;
+# RF04 flags MySQL-valid output aliases/column names used by the project test contracts.
+exclude_rules = L031,L034,CP02,CP03,RF04
 
 [sqlfluff:indentation]
 indented_joins = false

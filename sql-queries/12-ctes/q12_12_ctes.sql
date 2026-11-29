@@ -22,6 +22,7 @@ WITH cte_scored_customers AS (
         END AS credit_tier
     FROM zero_customer_records
 ),
+
 cte_tier_summary AS (
     SELECT
         Geography,
@@ -33,6 +34,7 @@ cte_tier_summary AS (
     FROM cte_scored_customers
     GROUP BY Geography, credit_tier
 )
+
 SELECT *
 FROM cte_tier_summary
 ORDER BY Geography, credit_tier;

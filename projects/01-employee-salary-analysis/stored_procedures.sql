@@ -7,6 +7,7 @@ USE proj01_employee_analysis;
 DROP TRIGGER IF EXISTS trg_employees_salary_audit;
 DROP PROCEDURE IF EXISTS sp_apply_department_merit_increase;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- 1. AFTER UPDATE Trigger: Log all salary modifications automatically
@@ -39,3 +40,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR

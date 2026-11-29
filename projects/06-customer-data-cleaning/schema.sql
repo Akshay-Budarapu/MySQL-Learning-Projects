@@ -6,7 +6,7 @@
 -- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS proj06_data_cleaning_churn
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE proj06_data_cleaning_churn;
 
 DROP TABLE IF EXISTS cleandata_cleaned;
@@ -27,7 +27,7 @@ CREATE TABLE employee_records (
     city VARCHAR(30) DEFAULT NULL,
     salary INT DEFAULT NULL,
     joining_date DATE DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 2. Cleaned Target Table 1: employee_records_cleaned (enforces PK and UNIQUE business key)
 CREATE TABLE employee_records_cleaned (
@@ -40,7 +40,7 @@ CREATE TABLE employee_records_cleaned (
     PRIMARY KEY (emp_id),
     UNIQUE KEY uq_emp_business_key (emp_name, department, city, salary, joining_date),
     CONSTRAINT chk_emp_rec_clean_salary CHECK (salary > 0)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 3. Raw Dirty Table 2: employees_record (from zero_employees_record.sql - 8 rows with domain typo & negative phones)
 CREATE TABLE employees_record (
@@ -53,7 +53,7 @@ CREATE TABLE employees_record (
     manager_id INT DEFAULT NULL,
     hire_date DATE DEFAULT NULL,
     PRIMARY KEY (emp_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 4. Cleaned Target Table 2: employees_record_cleaned
 CREATE TABLE employees_record_cleaned (
@@ -68,14 +68,14 @@ CREATE TABLE employees_record_cleaned (
     hire_date DATE NOT NULL,
     PRIMARY KEY (emp_id),
     UNIQUE KEY uq_emp_rec_clean_email (email)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 5. Raw Dirty Table 3: users (from a06_users.sql - 6 rows with duplicate emails)
 CREATE TABLE users (
     user_id INT NOT NULL,
     email VARCHAR(100) DEFAULT NULL,
     PRIMARY KEY (user_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 6. Cleaned Target Table 3: users_cleaned
 CREATE TABLE users_cleaned (
@@ -83,7 +83,7 @@ CREATE TABLE users_cleaned (
     email VARCHAR(100) NOT NULL,
     PRIMARY KEY (user_id),
     UNIQUE KEY uq_users_cleaned_email (email)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 7. Raw Dirty Table 4: cleandata_staging (Synthetic public replacement for zero_cleandata.sql)
 CREATE TABLE cleandata_staging (
@@ -99,7 +99,7 @@ CREATE TABLE cleandata_staging (
     Date TEXT,
     Dist TEXT,
     State TEXT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;
 
 -- 8. Bank Customer Churn Table: customer_records (from zero_customer_records.sql - upgraded with PK)
 CREATE TABLE customer_records (
@@ -123,4 +123,4 @@ CREATE TABLE customer_records (
     Point_Earned INT NOT NULL,
     PRIMARY KEY (CustomerId),
     CONSTRAINT chk_customer_records_credit CHECK (CreditScore BETWEEN 300 AND 900)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci;

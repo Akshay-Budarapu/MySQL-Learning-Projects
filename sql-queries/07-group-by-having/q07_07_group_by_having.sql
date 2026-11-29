@@ -13,6 +13,7 @@ SELECT
 FROM a01_es
 WHERE Base_Salary > 0
 GROUP BY Department, Department_Name
-HAVING COUNT(*) >= 300
-   AND AVG(Base_Salary) > 85000
+HAVING
+    COUNT(*) >= 300
+    AND AVG(Base_Salary) > 85000
 ORDER BY avg_base_salary DESC;

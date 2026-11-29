@@ -1,6 +1,7 @@
 -- Topic: Data Cleaning with SQL
 -- Difficulty: Advanced
--- Purpose: Identify and remove the 13 duplicate employee rows in zero_employee_records while preserving canonical lowest emp_id.
+-- Purpose: Identify and remove 13 duplicate employee rows in zero_employee_records.
+-- Preserve the canonical row with the lowest emp_id.
 -- Original Archive Reference: zero_employee_records.sql (20 rows -> 7 distinct employees)
 -- Provenance: Newly developed data cleaning script verified against zero_employee_records.
 
@@ -18,6 +19,7 @@ WITH cte_ranked_records AS (
         ) AS duplicate_rank
     FROM zero_employee_records
 )
+
 SELECT
     emp_id,
     emp_name,

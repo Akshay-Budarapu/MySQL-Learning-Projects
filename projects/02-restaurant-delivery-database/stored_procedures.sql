@@ -6,6 +6,7 @@ USE proj02_restaurant_delivery;
 
 DROP PROCEDURE IF EXISTS sp_backfill_missing_order_totals;
 
+-- noqa: disable=PRS,LXR
 DELIMITER $$
 
 -- Transactional reconciliation procedure that imputes NULL header total_amount from order_items
@@ -28,3 +29,4 @@ BEGIN
 END$$
 
 DELIMITER ;
+-- noqa: enable=PRS,LXR
