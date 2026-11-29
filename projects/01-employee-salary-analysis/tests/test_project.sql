@@ -116,7 +116,7 @@ SELECT
     '01-employee-salary-analysis' AS project,
     'Behavioral test: trg_employees_salary_audit logs old and new salary on UPDATE' AS description,
     '50000.00->55000.00' AS expected_result,
-    CONCAT(ROUND(old_salary, 2), '->', ROUND(new_salary, 2)) AS actual_result,
+    CONCAT(ROUND(MAX(old_salary), 2), '->', ROUND(MAX(new_salary), 2)) AS actual_result,
     CASE WHEN COUNT(*) = 1 AND MAX(old_salary) = 50000.00 AND MAX(new_salary) = 55000.00 THEN 'PASS' ELSE 'FAIL' END
         AS status
 FROM salary_audit_log WHERE emp_id = 101;
